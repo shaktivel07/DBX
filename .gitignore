@@ -1,0 +1,10 @@
+.dbx/
+generated/
+__pycache__/
+*.pyc
+.env
+.venv
+node_modules/
+dist/
+ui/dist/
+.DS_Store

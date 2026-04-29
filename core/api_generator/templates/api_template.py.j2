@@ -1,0 +1,14 @@
+from fastapi import FastAPI
+import uvicorn
+
+app = FastAPI()
+
+{% for table in tables %}
+# Routes for {{ table.table_name }}
+@app.get("/api/{{ table.table_name }}")
+async def list_{{ table.table_name }}():
+    return {"data": []}
+{% endfor %}
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)

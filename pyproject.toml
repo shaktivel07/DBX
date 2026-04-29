@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dbx"
+version = "0.1.0"
+authors = [
+  {name = "DBX Developer"}
+]
+description = "DBX — Developer layer on top of databases"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "typer[all]>=0.9.0",
+    "rich>=13.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "SQLAlchemy>=2.0.0",
+    "asyncpg>=0.28.0",
+    "PyMySQL>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "Jinja2>=3.1.0",
+    "pydantic>=2.0.0",
+    "faker>=19.0.0",
+    "httpx>=0.24.0"
+]
+
+[project.scripts]
+dbx = "cli.main:app"
