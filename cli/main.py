@@ -1,5 +1,5 @@
 import typer
-from cli.commands import init, gen_api, schema, query, seed, ui
+from cli.commands import init, gen_api, schema, query, seed, ui, system
 from core.registry import registry
 from core.audit.logger import AuditLogger, SchemaVersioner
 
@@ -22,6 +22,7 @@ app.add_typer(schema.app, name="schema")
 app.command(name="query")(query.run)
 app.command(name="seed")(seed.run)
 app.command(name="ui")(ui.run)
+app.add_typer(system.app, name="system")
 
 if __name__ == "__main__":
     app()
