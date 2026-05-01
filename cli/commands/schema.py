@@ -3,18 +3,16 @@ import json
 import asyncio
 from pathlib import Path
 from datetime import datetime
+from rich.console import Console
 from core.config import Config
 from core.db.connector import DBConnector
 from core.db.introspect import Introspector
+from core.diff.schema_diff import SchemaDiffer
 from core.audit.logger import SchemaVersioner
-
 from core.registry import registry
-from core.audit.logger import SchemaVersioner # Importing to maintain type hinting awareness
 
-@app.command(name="export")
-def export(message: str = typer.Option("Auto-export", "--message")):
-    """Export schema to .dbx/schema.json and commit to versions."""
-    asyncio.run(_export(message))
+app = typer.Typer()
+console = Console()
 
 async def _export(message: str):
     config = Config()
@@ -43,9 +41,15 @@ async def _export(message: str):
     
     # Log audit
     audit = registry.get("audit")
-    audit.log("schema_export", {"version": v_file, "message": message})
+    if audit:
+        audit.log("schema_export", {"version": v_file, "message": message})
     
     typer.echo(f"Schema exported and versioned: {v_file}")
+
+@app.command(name="export")
+def export(message: str = typer.Option("Auto-export", "--message")):
+    """Export schema to .dbx/schema.json and commit to versions."""
+    asyncio.run(_export(message))
 
 @app.command(name="diff")
 def diff():
@@ -70,9 +74,9 @@ def diff():
         console.print("[green]No schema changes detected.[/green]")
         return
         
-    if diffs["added_tables"]:
+    if diffs.get("added_tables"):
         console.print(f"[green]Added tables: {', '.join(diffs['added_tables'])}[/green]")
-    if diffs["removed_tables"]:
+    if diffs.get("removed_tables"):
         console.print(f"[red]Removed tables: {', '.join(diffs['removed_tables'])}[/red]")
-    if diffs["modified_tables"]:
+    if diffs.get("modified_tables"):
         console.print(f"[yellow]Modified tables: {', '.join(diffs['modified_tables'])}[/yellow]")

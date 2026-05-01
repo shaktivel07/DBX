@@ -19,12 +19,16 @@ dependencies = [
     "SQLAlchemy>=2.0.0",
     "asyncpg>=0.28.0",
     "PyMySQL>=1.0.0",
+    "aiomysql>=0.2.0",
     "python-dotenv>=1.0.0",
     "Jinja2>=3.1.0",
     "pydantic>=2.0.0",
     "faker>=19.0.0",
     "httpx>=0.24.0"
 ]
+
+[tool.setuptools]
+packages = ["cli", "cli.commands", "core", "core.analyzer", "core.api_generator", "core.audit", "core.db", "core.db.dialects", "core.diff", "core.nl_sql", "core.permissions", "core.seed", "core.plugins", "server", "server.routes"]
 
 [project.scripts]
 dbx = "cli.main:app"

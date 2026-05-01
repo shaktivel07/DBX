@@ -16,13 +16,16 @@ app = typer.Typer(
     add_completion=False,
 )
 
+# Flattened "One-Word" Commands
 app.command(name="init")(init.run)
-app.command(name="gen-api")(gen_api.run)
-app.add_typer(schema.app, name="schema")
-app.command(name="query")(query.run)
+app.command(name="export")(schema.export)
+app.command(name="diff")(schema.diff)
+app.command(name="generate")(gen_api.run)
+app.command(name="analyze")(query.run)
 app.command(name="seed")(seed.run)
 app.command(name="ui")(ui.run)
-app.add_typer(system.app, name="system")
+app.command(name="validate")(system.validate)
+app.command(name="version")(system.version)
 
 if __name__ == "__main__":
     app()

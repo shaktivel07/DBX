@@ -1,75 +1,72 @@
 # DBX Usage Catalog
 
-DBX is your developer layer on top of PostgreSQL and MySQL. This catalog details how to utilize the CLI and the local web UI.
+DBX is your developer layer on top of PostgreSQL and MySQL. This catalog details how to utilize the simplified "One-Word" commands and the local web UI.
 
 ---
 
-## 1. CLI COMMAND REFERENCE
+## 1. SIMPLIFIED COMMAND REFERENCE
 
 ### `dbx init`
 Initializes your project.
 - **Action**: Prompts for your DB URL, saves it to `.dbx/config.json`.
-- **Usage**: `dbx init` or set `export DBX_DATABASE_URL=...` before running.
+- **Usage**: `dbx init` or `dbx init --url postgresql://...`
 
-### `dbx schema`
-Manage your database structure.
-- **Export**: `dbx schema export` — Introspects the database and creates `.dbx/schema.json`.
-- **Diff**: `dbx schema diff` — Compares `.dbx/schema.json` against `.dbx/schema.prev.json` to highlight structural changes.
+### `dbx export`
+- **Action**: Introspects the database and creates `.dbx/schema.json`.
+- **Usage**: `dbx export` or `dbx export --message "Updated users table"`
 
-### `dbx gen api`
+### `dbx diff`
+- **Action**: Compares current schema against the previous snapshot.
+- **Usage**: `dbx diff`
+
+### `dbx generate`
 - **Action**: Generates a standalone FastAPI CRUD application into `/generated/api/main.py`.
-- **Usage**: `dbx gen api`
+- **Usage**: `dbx generate`
 
-### `dbx query analyze`
-- **Action**: Runs `EXPLAIN ANALYZE` on your SQL to identify bottlenecks and generate optimization hints.
-- **Usage**: `dbx query analyze --query "SELECT * FROM users"` or `dbx query analyze --file queries/slow_report.sql`
+### `dbx analyze`
+- **Action**: Runs performance diagnostics on your SQL.
+- **Usage**: `dbx analyze --query "SELECT * FROM users"`
 
 ### `dbx seed`
-- **Action**: Generates fake data using `Faker` and prints it to the console (ready for pipe/import).
+- **Action**: Generates fake data for a specific table.
 - **Usage**: `dbx seed --table users --rows 50`
 
 ### `dbx ui`
 - **Action**: Starts the local web dashboard on `http://localhost:7731`.
 - **Usage**: `dbx ui`
 
+### `dbx validate`
+- **Action**: Checks your `.dbx/config.json` and tests the DB connection.
+- **Usage**: `dbx validate`
+
 ---
 
-## 2. WEB UI DASHBOARD (http://localhost:7731)
+## 2. WEB UI DASHBOARD
 
 | Page | Description |
 | :--- | :--- |
-| **Schema View** | Visualize tables and FK relationships. Click nodes to see columns. |
-| **API Explorer** | Manage and test generated CRUD endpoints for your tables. |
-| **Query Analyzer** | Run ad-hoc SQL, view performance costs and optimization hints. |
-| **Permission Sim** | Simulate RBAC; test role access against tables and operations. |
-| **Schema Diff** | Visual comparison of your current vs. previous schema. |
-| **NL to SQL** | Type in plain English (e.g., "Find active users in NYC") to get SQL. |
+| **Schema View** | Visualize tables and FK relationships. |
+| **Table Builder** | Create new tables without writing SQL. |
+| **API Explorer** | Test generated CRUD endpoints. |
+| **Query Analyzer** | Ad-hoc SQL analysis with optimization hints. |
+| **Permission Sim** | Test RBAC role access. |
+| **Schema Diff** | Visual structural comparison. |
+| **NL to SQL** | Plain English to SQL conversion. |
 
 ---
 
-## 3. CONFIGURATION & ADVANCED SETTINGS
+## 3. ADVANCED CONFIGURATION
 
 ### `.dbx/roles.json`
-Define your RBAC structure here.
+Define RBAC here:
 ```json
 {
   "roles": {
-    "analyst": {
-      "tables": ["users", "orders"],
-      "operations": ["read"]
-    }
+    "admin": { "tables": "*", "operations": ["read", "write", "delete"] }
   }
 }
 ```
 
 ### Environment Variables
-- `DBX_DATABASE_URL`: Connection string (e.g., `postgresql://user:pass@localhost:5432/db`).
-- `ANTHROPIC_API_KEY`: Required only for the **NL to SQL** feature.
-
----
-
-## 4. TROUBLESHOOTING
-
-- **No Schema Data**: Always ensure you run `dbx schema export` after any structural database changes.
-- **Connection Issues**: Check your `DBX_DATABASE_URL` in `.dbx/config.json`.
-- **API Generation**: If `generated/api/main.py` isn't updating, ensure the schema file exists and is valid.
+- `DBX_DATABASE_URL`: Connection string.
+- `ANTHROPIC_API_KEY`: For AI features.

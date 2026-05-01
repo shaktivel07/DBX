@@ -1,5 +1,20 @@
 # DBX — Developer Layer on Top of Databases
 
+**🚀 30-Second Quickstart:**
+```bash
+# 1. Install & Bootstrap
+chmod +x install.sh && ./install.sh
+
+# 2. Enter Environment
+source .venv/bin/activate
+
+# 3. Connect & Launch
+dbx init --url postgresql://user:pass@localhost:5432/dbname
+dbx ui
+```
+
+---
+
 DBX is a high-performance, CLI-first developer tool that bridges the gap between raw database interaction and modern developer workflows. Designed for PostgreSQL and MySQL, it provides introspection, visual schema design, AI-powered query optimization, and enterprise-grade auditing.
 
 ## Key Capabilities
@@ -9,35 +24,44 @@ DBX is a high-performance, CLI-first developer tool that bridges the gap between
 - **Enterprise Features**: RBAC permission simulation, row/column-level security, and audit logging.
 - **Extensible Architecture**: A native plugin system allows you to drop in custom functionality seamlessly.
 
-## Quick Start
+## One-Word Command Guide
 
-1. **Environment Setup**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **Initialize**:
-   ```bash
-   dbx init
-   ```
-3. **Export Schema & Versioning**:
-   ```bash
-   dbx schema export --message "Initial baseline"
-   ```
-4. **Launch Dashboard**:
-   ```bash
-   dbx ui
-   ```
+| Command | Action |
+| :--- | :--- |
+| `dbx init` | Setup your database connection |
+| `dbx export` | Snapshot your database schema |
+| `dbx diff` | See what changed since last export |
+| `dbx generate` | Scaffold your FastAPI CRUD app |
+| `dbx analyze` | Get performance hints for a query |
+| `dbx seed` | Fill your tables with fake data |
+| `dbx ui` | Launch the visual dashboard |
+| `dbx validate` | Check your connection & config |
+| `dbx version` | Show version information |
 
-## Architecture Overview
-- **Core Engine**: A lightweight, decoupled set of services (Introspector, Seed Generator, Permission Simulator).
-- **Service Registry**: Manages dependencies and supports dynamic plugin loading (drop modules in `core/plugins/` to extend).
-- **Frontend**: React 18 + Vite + Tailwind, providing a responsive visual management dashboard.
+## Installation Options
 
-## Advanced Usage
-For detailed instructions on command usage, configuration (`.dbx/roles.json`), and advanced API building, please refer to the [USAGE.md](USAGE.md) guide.
+### Option A: The One-Step Installer (Recommended)
+```bash
+chmod +x install.sh && ./install.sh
+source .venv/bin/activate
+```
 
-## Plugins
-To extend DBX, create a new file in `core/plugins/`. Ensure you implement `register_plugin(registry)` to hook your functionality into the system.
+### Option B: Manual Setup
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+python3 scripts/init_dbx.py
+```
+
+## First Run
+1. **Initialize**: `dbx init --url ...`
+2. **Export Schema**: `dbx export --message "Baseline"`
+3. **Launch Dashboard**: `dbx ui`
+
+## Advanced Documentation
+- [USAGE.md](USAGE.md): Detailed Command & UI Guide.
+- [MANUAL.md](MANUAL.md): Expert Configuration & Plugin Development.
 
 ---
 *Built for modern database development.*
