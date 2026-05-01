@@ -4,9 +4,10 @@
 ```bash
 # 1. Install & Bootstrap
 chmod +x install.sh && ./install.sh
-
-# 2. Enter Environment
 source .venv/bin/activate
+
+# 2. Build Frontend
+cd ui && npm install && npm run build && cd ..
 
 # 3. Connect & Launch
 dbx init --url postgresql://user:pass@localhost:5432/dbname
